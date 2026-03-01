@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>MaintainIt - Equipment Maintenance Tracker</title>
+  <meta name="description" content="Track equipment maintenance schedules, get push reminders, export PDF reports. Works offline.">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <h1 id="headerTitle">MaintainIt</h1>
+    <button id="headerAction" class="btn btn-sm btn-primary" style="display:none"></button>
+  </header>
+
+  <!-- Dashboard View -->
+  <div id="viewDashboard" class="view active">
+    <div class="stats-row">
+      <div class="stat-card stat-overdue"><div class="number" id="statOverdue">0</div><div class="label">Overdue</div></div>
+      <div class="stat-card stat-due"><div class="number" id="statDue">0</div><div class="label">Due Soon</div></div>
+      <div class="stat-card stat-ok"><div class="number" id="statOk">0</div><div class="label">Up to Date</div></div>
+    </div>
+    <div id="dashboardList"></div>
+    <div id="dashboardEmpty" class="empty-state" style="display:none">
+      <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17l-5.38-5.38a1 1 0 010-1.41l.7-.71a1 1 0 011.42 0L12 11.5l3.84-3.84a1 1 0 011.42 0l.7.71a1 1 0 010 1.41l-5.38 5.38a1 1 0 01-1.18 0z"/></svg>
+      <p>No equipment yet.<br>Add your first machine to get started.</p>
+      <button class="btn btn-primary" onclick="showView('equipment');openAddEquipment()">Add Equipment</button>
+    </div>
+  </div>
+
+  <!-- Equipment View -->
+  <div id="viewEquipment" class="view">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <h2 style="font-size:20px;font-weight:700">Equipment</h2>
+      <button class="btn btn-primary btn-sm" onclick="openAddEquipment()">+ Add</button>
+    </div>
+    <div id="equipmentList"></div>
+    <div id="equipmentEmpty" class="empty-state" style="display:none">
+      <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+      <p>No equipment added yet.</p>
+      <button class="btn btn-primary" onclick="openAddEquipment()">Add Equipment</button>
+    </div>
+  </div>
+
+  <!-- Equipment Detail View -->
+  <div id="viewEquipmentDetail" class="view">
+    <div id="equipmentDetailContent"></div>
+  </div>
+
+  <!-- Settings View -->
+  <div id="viewSettings" class="view">
+    <h2 style="font-size:20px;font-weight:700;margin-bottom:16px">Settings</h2>
+    <div class="card">
+      <div class="setting-item">
+        <div>
+          <div style="font-weight:600;font-size:14px">Push Notifications</div>
+          <div style="font-size:12px;color:#94a3b8">Get reminders before maintenance is due</div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="toggleNotifications" onchange="toggleNotifications(this.checked)">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="setting-item">
+        <div>
+          <div style="font-weight:600;font-size:14px">Reminder Days Before</div>
+          <div style="font-size:12px;color:#94a3b8">How many days before due date to notify</div>
+        </div>
+        <select id="reminderDays" onchange="saveSettings()" style="width:60px;padding:6px;border:1px solid #e2e8f0;border-radius:6px;font-size:14px">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3" selected>3</option>
+          <option value="5">5</option>
+          <option value="7">7</option>
+        </select>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="setting-item">
+        <div>
+          <div style="font-weight:600;font-size:14px">Export All Data</div>
+          <div style="font-size:12px;color:#94a3b8">Download a JSON backup of everything</div>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="exportAllData()">Export</button>
+      </div>
+      <div class="setting-item">
+        <div>
+          <div style="font-weight:600;font-size:14px">Import Data</div>
+          <div style="font-size:12px;color:#94a3b8">Restore from a JSON backup</div>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="document.getElementById('importFile').click()">Import</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(this)">
+      </div>
+      <div class="setting-item">
+        <div>
+          <div style="font-weight:600;font-size:14px;color:#dc2626">Delete All Data</div>
+          <div style="font-size:12px;color:#94a3b8">Remove all equipment and maintenance logs</div>
+        </div>
+        <button class="btn btn-danger btn-sm" onclick="deleteAllData()">Delete</button>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:24px;font-size:12px;color:#94a3b8">MaintainIt v1.0 &middot; All data stored locally</p>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button onclick="showView('dashboard')" id="navDashboard" class="active">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1h-2z"/></svg>
+      Dashboard
+    </button>
+    <button onclick="showView('equipment')" id="navEquipment">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+      Equipment
+    </button>
+    <button onclick="showView('settings')" id="navSettings">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.573-1.066z"/><circle cx="12" cy="12" r="3"/></svg>
+      Settings
+    </button>
+  </nav>
+
+  <!-- Modal (reusable) -->
+  <div id="modal" class="modal-overlay" onclick="if(event.target===this)closeModal()">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitle">Modal</h2>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

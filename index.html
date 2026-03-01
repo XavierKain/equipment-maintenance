@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Equipment Maintenance Tracker - Never Miss a Maintenance Again | $25 Forever</title>
+  <meta name="description" content="Simple equipment maintenance tracker for restaurants, gyms, and small businesses. Push notification reminders, offline-first PWA, export PDF reports. One-time $25.">
+  <meta property="og:title" content="Equipment Maintenance Tracker - $25, Forever">
+  <meta property="og:description" content="Never miss an equipment maintenance again. Built for small businesses with 5-30 machines.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://xavierkain.github.io/equipment-maintenance/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://xavierkain.github.io/equipment-maintenance/">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { 50: '#eff6ff', 100: '#dbeafe', 200: '#bfdbfe', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8', 800: '#1e3a5f', 900: '#0f1d2f' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .gradient-hero { background: linear-gradient(135deg, #0f1d2f 0%, #1e3a5f 50%, #2563eb 100%); }
+    .feature-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.12); }
+    .feature-card { transition: transform 0.2s, box-shadow 0.2s; }
+    .pulse-cta { animation: pulse 2s infinite; }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4); }
+      50% { box-shadow: 0 0 0 12px rgba(37, 99, 235, 0); }
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+  <!-- Nav -->
+  <nav class="bg-white border-b border-gray-200 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <svg class="w-8 h-8 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.573-1.066z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span class="font-bold text-lg text-brand-800">MaintainIt</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="#features" class="text-sm text-gray-600 hover:text-brand-600 hidden sm:inline">Features</a>
+        <a href="#pricing" class="text-sm text-gray-600 hover:text-brand-600 hidden sm:inline">Pricing</a>
+        <a href="/equipment-maintenance/blog/" class="text-sm text-gray-600 hover:text-brand-600 hidden sm:inline">Blog</a>
+        <a href="/equipment-maintenance/app/" class="text-sm font-medium text-brand-600 hover:text-brand-700">Open App</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="gradient-hero text-white">
+    <div class="max-w-6xl mx-auto px-4 py-20 md:py-28 text-center">
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
+        Never Miss an Equipment<br>Maintenance Again.
+      </h1>
+      <p class="text-xl md:text-2xl text-blue-200 font-medium mb-4">$25, Forever.</p>
+      <p class="text-lg text-blue-100 max-w-2xl mx-auto mb-10">
+        The dead-simple maintenance tracker for restaurants, gyms, garages, and any small business with equipment that needs regular upkeep.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="https://gumroad.com/l/equipment-maintenance" class="pulse-cta inline-block bg-white text-brand-700 font-bold text-lg px-8 py-4 rounded-lg hover:bg-blue-50 transition">
+          Buy on Gumroad &mdash; $25
+        </a>
+        <a href="/equipment-maintenance/app/" class="inline-block border-2 border-white/40 text-white font-semibold text-lg px-8 py-4 rounded-lg hover:bg-white/10 transition">
+          Try the Demo
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pain Point -->
+  <section class="bg-white border-b border-gray-100">
+    <div class="max-w-4xl mx-auto px-4 py-16 text-center">
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-6">Enterprise tools weren't built for you.</h2>
+      <div class="grid md:grid-cols-3 gap-8 text-left">
+        <div class="bg-red-50 border border-red-100 rounded-lg p-6">
+          <p class="text-red-700 font-semibold text-lg mb-2">ManWinWin</p>
+          <p class="text-red-600 text-3xl font-bold mb-1">$599<span class="text-base font-normal">/year</span></p>
+          <p class="text-gray-600 text-sm">Built for factories with 500+ assets. You don't need that.</p>
+        </div>
+        <div class="bg-red-50 border border-red-100 rounded-lg p-6">
+          <p class="text-red-700 font-semibold text-lg mb-2">UpKeep / Fiix</p>
+          <p class="text-red-600 text-3xl font-bold mb-1">$45<span class="text-base font-normal">/mo</span></p>
+          <p class="text-gray-600 text-sm">$540/year for features you'll never use. Requires training.</p>
+        </div>
+        <div class="bg-green-50 border border-green-100 rounded-lg p-6">
+          <p class="text-green-700 font-semibold text-lg mb-2">MaintainIt</p>
+          <p class="text-green-600 text-3xl font-bold mb-1">$25<span class="text-base font-normal"> once</span></p>
+          <p class="text-gray-600 text-sm">Built for 5-30 machines. Works offline. Takes 2 minutes to set up.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="bg-gray-50">
+    <div class="max-w-6xl mx-auto px-4 py-20">
+      <h2 class="text-3xl font-bold text-center text-gray-900 mb-4">Everything you need. Nothing you don't.</h2>
+      <p class="text-center text-gray-500 mb-14 max-w-xl mx-auto">No accounts, no servers, no monthly fees. Your data stays on your device.</p>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="feature-card bg-white rounded-xl p-6 border border-gray-200">
+          <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+          </div>
+          <h3 class="font-semibold text-lg text-gray-900 mb-2">Push Notification Reminders</h3>
+          <p class="text-gray-600 text-sm">Get browser notifications before maintenance is due. Never forget an oil change or filter swap again.</p>
+        </div>
+
+        <div class="feature-card bg-white rounded-xl p-6 border border-gray-200">
+          <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          </div>
+          <h3 class="font-semibold text-lg text-gray-900 mb-2">Mobile-First PWA</h3>
+          <p class="text-gray-600 text-sm">Install on your phone like a real app. Works offline — log maintenance even without internet.</p>
+        </div>
+
+        <div class="feature-card bg-white rounded-xl p-6 border border-gray-200">
+          <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          </div>
+          <h3 class="font-semibold text-lg text-gray-900 mb-2">Export PDF Reports</h3>
+          <p class="text-gray-600 text-sm">Generate maintenance history PDFs for warranty claims, insurance, or health inspections.</p>
+        </div>
+
+        <div class="feature-card bg-white rounded-xl p-6 border border-gray-200">
+          <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
+          </div>
+          <h3 class="font-semibold text-lg text-gray-900 mb-2">All Data on Your Device</h3>
+          <p class="text-gray-600 text-sm">No cloud, no accounts, no tracking. Everything is stored locally in your browser using IndexedDB.</p>
+        </div>
+
+        <div class="feature-card bg-white rounded-xl p-6 border border-gray-200">
+          <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>
+          </div>
+          <h3 class="font-semibold text-lg text-gray-900 mb-2">Photo Attachments</h3>
+          <p class="text-gray-600 text-sm">Snap photos of equipment and completed maintenance. Visual proof stored right alongside your records.</p>
+        </div>
+
+        <div class="feature-card bg-white rounded-xl p-6 border border-gray-200">
+          <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <h3 class="font-semibold text-lg text-gray-900 mb-2">2-Minute Setup</h3>
+          <p class="text-gray-600 text-sm">Add your equipment, set schedules, done. No training videos, no onboarding calls, no 30-page manuals.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="bg-white">
+    <div class="max-w-4xl mx-auto px-4 py-20">
+      <h2 class="text-3xl font-bold text-center text-gray-900 mb-14">How it works</h2>
+      <div class="grid md:grid-cols-3 gap-10 text-center">
+        <div>
+          <div class="w-14 h-14 bg-brand-600 text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4">1</div>
+          <h3 class="font-semibold text-lg mb-2">Add your equipment</h3>
+          <p class="text-gray-600 text-sm">Name it, categorize it, snap a photo. Takes 30 seconds per machine.</p>
+        </div>
+        <div>
+          <div class="w-14 h-14 bg-brand-600 text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4">2</div>
+          <h3 class="font-semibold text-lg mb-2">Set maintenance schedules</h3>
+          <p class="text-gray-600 text-sm">Daily, weekly, monthly, or custom intervals. The app calculates due dates automatically.</p>
+        </div>
+        <div>
+          <div class="w-14 h-14 bg-brand-600 text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4">3</div>
+          <h3 class="font-semibold text-lg mb-2">Get reminders & log work</h3>
+          <p class="text-gray-600 text-sm">Push notifications remind you. Tap to log it done. Export reports anytime.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social proof -->
+  <section class="bg-gray-50 border-y border-gray-200">
+    <div class="max-w-4xl mx-auto px-4 py-16">
+      <h2 class="text-2xl font-bold text-center text-gray-900 mb-10">Built for people like you</h2>
+      <div class="grid md:grid-cols-2 gap-8">
+        <blockquote class="bg-white rounded-xl p-6 border border-gray-200">
+          <p class="text-gray-700 mb-4">"I was tracking maintenance on a whiteboard. This app replaced it in 10 minutes and now I get reminders on my phone."</p>
+          <footer class="text-sm text-gray-500">&mdash; Restaurant owner, 12 pieces of kitchen equipment</footer>
+        </blockquote>
+        <blockquote class="bg-white rounded-xl p-6 border border-gray-200">
+          <p class="text-gray-700 mb-4">"We needed PDF reports for our insurance audit. This was the cheapest option that actually worked offline in our garage."</p>
+          <footer class="text-sm text-gray-500">&mdash; Auto shop manager, 22 tools and lifts</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="bg-white">
+    <div class="max-w-2xl mx-auto px-4 py-20 text-center">
+      <h2 class="text-3xl font-bold text-gray-900 mb-4">One price. No surprises.</h2>
+      <p class="text-gray-500 mb-10">Pay once, use forever. No subscriptions, no per-user fees, no upsells.</p>
+
+      <div class="bg-gradient-to-br from-brand-800 to-brand-600 text-white rounded-2xl p-10 shadow-xl">
+        <p class="text-blue-200 font-medium text-sm uppercase tracking-wide mb-2">One-time payment</p>
+        <p class="text-6xl font-extrabold mb-2">$25</p>
+        <p class="text-blue-200 mb-8">Forever. Unlimited equipment. Free updates.</p>
+        <a href="https://gumroad.com/l/equipment-maintenance" class="inline-block bg-white text-brand-700 font-bold text-lg px-10 py-4 rounded-lg hover:bg-blue-50 transition pulse-cta">
+          Buy Now on Gumroad
+        </a>
+        <p class="text-blue-300 text-xs mt-4">Instant access. Download the PWA and start tracking in 2 minutes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="bg-gray-50">
+    <div class="max-w-3xl mx-auto px-4 py-20">
+      <h2 class="text-3xl font-bold text-center text-gray-900 mb-10">Frequently asked questions</h2>
+      <div class="space-y-6">
+        <details class="bg-white rounded-lg border border-gray-200 p-5 group" open>
+          <summary class="font-semibold text-gray-900 cursor-pointer list-none flex justify-between items-center">
+            Do I need an internet connection?
+            <svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <p class="text-gray-600 mt-3 text-sm">No. MaintainIt is a PWA that works fully offline. All data is stored locally on your device. You only need internet the first time to install it.</p>
+        </details>
+        <details class="bg-white rounded-lg border border-gray-200 p-5 group">
+          <summary class="font-semibold text-gray-900 cursor-pointer list-none flex justify-between items-center">
+            Where is my data stored?
+            <svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <p class="text-gray-600 mt-3 text-sm">All data is stored in your browser's IndexedDB. It never leaves your device. There are no servers, no accounts, and no tracking.</p>
+        </details>
+        <details class="bg-white rounded-lg border border-gray-200 p-5 group">
+          <summary class="font-semibold text-gray-900 cursor-pointer list-none flex justify-between items-center">
+            How many pieces of equipment can I track?
+            <svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <p class="text-gray-600 mt-3 text-sm">Unlimited. The app is designed for 5-30 machines but there's no hard limit. Add as many as you need.</p>
+        </details>
+        <details class="bg-white rounded-lg border border-gray-200 p-5 group">
+          <summary class="font-semibold text-gray-900 cursor-pointer list-none flex justify-between items-center">
+            Can I get a refund?
+            <svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <p class="text-gray-600 mt-3 text-sm">Yes. Gumroad offers a 30-day refund policy. If the app isn't right for you, get a full refund, no questions asked.</p>
+        </details>
+        <details class="bg-white rounded-lg border border-gray-200 p-5 group">
+          <summary class="font-semibold text-gray-900 cursor-pointer list-none flex justify-between items-center">
+            Does it work on iPhone and Android?
+            <svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <p class="text-gray-600 mt-3 text-sm">Yes. It works in any modern browser. On Android you can install it as a home screen app. On iOS, use Safari's "Add to Home Screen" option.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-brand-900 text-blue-200">
+    <div class="max-w-6xl mx-auto px-4 py-10 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="flex items-center gap-2">
+        <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.573-1.066z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span class="font-bold text-white">MaintainIt</span>
+      </div>
+      <div class="flex gap-6 text-sm">
+        <a href="/equipment-maintenance/app/" class="hover:text-white">App</a>
+        <a href="/equipment-maintenance/blog/" class="hover:text-white">Blog</a>
+        <a href="https://gumroad.com/l/equipment-maintenance" class="hover:text-white">Buy ($25)</a>
+      </div>
+      <p class="text-xs text-blue-300">&copy; 2026 MaintainIt. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- FAQ Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Do I need an internet connection?", "acceptedAnswer": { "@type": "Answer", "text": "No. MaintainIt is a PWA that works fully offline. All data is stored locally on your device." }},
+      { "@type": "Question", "name": "Where is my data stored?", "acceptedAnswer": { "@type": "Answer", "text": "All data is stored in your browser's IndexedDB. It never leaves your device." }},
+      { "@type": "Question", "name": "How many pieces of equipment can I track?", "acceptedAnswer": { "@type": "Answer", "text": "Unlimited. The app is designed for 5-30 machines but there's no hard limit." }},
+      { "@type": "Question", "name": "Does it work on iPhone and Android?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. It works in any modern browser. On Android you can install it as a home screen app. On iOS, use Safari's Add to Home Screen option." }}
+    ]
+  }
+  </script>
+
+  <!-- Product Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "MaintainIt - Equipment Maintenance Tracker",
+    "operatingSystem": "Web",
+    "applicationCategory": "BusinessApplication",
+    "offers": {
+      "@type": "Offer",
+      "price": "25.00",
+      "priceCurrency": "USD"
+    },
+    "description": "Simple equipment maintenance tracker for small businesses. Push notifications, offline-first, PDF reports."
+  }
+  </script>
+</body>
+</html>

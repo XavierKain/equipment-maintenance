@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Equipment Maintenance Tracker for Small Businesses | MaintainIt</title>
+  <meta name="description" content="Stop using spreadsheets for equipment maintenance. Learn why a simple $25 PWA tracker works better for restaurants, gyms, and garages with 5-30 machines.">
+  <meta property="og:title" content="Simple Equipment Maintenance Tracker for Small Businesses">
+  <meta property="og:description" content="Stop using spreadsheets for equipment maintenance. A $25 PWA tracker that works offline.">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://xavierkain.github.io/equipment-maintenance/blog/equipment-maintenance-tracker-app.html">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    article h2 { scroll-margin-top: 80px; }
+  </style>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+
+  <nav class="bg-white border-b border-gray-200 sticky top-0 z-50">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="/equipment-maintenance/" class="flex items-center gap-2">
+        <svg class="w-7 h-7 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.573-1.066z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span class="font-bold text-gray-800">MaintainIt</span>
+      </a>
+      <div class="flex items-center gap-4">
+        <a href="/equipment-maintenance/blog/" class="text-sm text-gray-600 hover:text-blue-600">Blog</a>
+        <a href="/equipment-maintenance/app/" class="text-sm font-medium text-blue-600">Open App</a>
+      </div>
+    </div>
+  </nav>
+
+  <article class="max-w-3xl mx-auto px-4 py-12">
+    <header class="mb-10">
+      <span class="text-xs font-semibold text-blue-600 uppercase tracking-wide">Guide</span>
+      <h1 class="text-3xl md:text-4xl font-extrabold text-gray-900 mt-2 mb-4 leading-tight">Simple Equipment Maintenance Tracker for Small Businesses</h1>
+      <p class="text-lg text-gray-500">Why spreadsheets and whiteboards fail &mdash; and what actually works when you have 5-30 machines.</p>
+      <div class="flex items-center gap-4 mt-4 text-sm text-gray-400">
+        <time datetime="2026-03-01">March 1, 2026</time>
+        <span>&middot;</span>
+        <span>8 min read</span>
+      </div>
+    </header>
+
+    <!-- TL;DR -->
+    <div class="bg-blue-50 border-l-4 border-blue-600 p-5 rounded-r-lg mb-10">
+      <p class="font-bold text-blue-900 mb-1">TL;DR</p>
+      <p class="text-blue-800 text-sm">Small businesses need a maintenance tracker that's simple, works offline, and costs less than a dinner. MaintainIt is a $25 PWA that sends push notification reminders, tracks maintenance history, and exports PDF reports &mdash; no accounts or subscriptions required.</p>
+    </div>
+
+    <div class="prose prose-lg max-w-none">
+
+      <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-4" id="problem">The problem: equipment breaks when you forget to maintain it</h2>
+
+      <p class="text-gray-700 mb-4">If you run a restaurant, gym, or small garage, you have equipment that needs regular maintenance. Fryer oil needs changing. HVAC filters need replacing. Vehicle lifts need inspection. When you miss these tasks, the consequences are real:</p>
+
+      <ul class="list-disc list-inside text-gray-700 mb-6 space-y-2">
+        <li><strong>Emergency repairs</strong> cost 3-10x more than scheduled maintenance</li>
+        <li><strong>Equipment downtime</strong> means lost revenue (a broken fryer during lunch rush)</li>
+        <li><strong>Failed inspections</strong> can lead to fines or forced closures</li>
+        <li><strong>Voided warranties</strong> because you can't prove maintenance was done</li>
+      </ul>
+
+      <p class="text-gray-700 mb-6">The solution is obvious: track your maintenance schedule. The question is how.</p>
+
+      <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-4" id="whiteboards-fail">Why whiteboards and spreadsheets don't work</h2>
+
+      <p class="text-gray-700 mb-4">Most small business owners start with one of two approaches:</p>
+
+      <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-3">The whiteboard approach</h3>
+      <p class="text-gray-700 mb-4">You write maintenance tasks on a whiteboard in the back office. This works for about two weeks. Then someone erases something by accident, you forget to update it, or you simply stop looking at it. Whiteboards don't send reminders. They don't generate reports for your insurance company.</p>
+
+      <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-3">The spreadsheet approach</h3>
+      <p class="text-gray-700 mb-4">You create a Google Sheet or Excel file. It's more organized, but it has the same fundamental problem: nobody opens it regularly. It doesn't push notifications to your phone. You can't pull it up quickly while standing next to a machine. And when the health inspector asks for your maintenance log, exporting a clean PDF from a spreadsheet is painful.</p>
+
+      <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-4" id="enterprise-tools">Enterprise CMMS tools are overkill</h2>
+
+      <p class="text-gray-700 mb-4">The software industry's answer is CMMS (Computerized Maintenance Management Systems). Tools like ManWinWin, UpKeep, and Fiix are powerful &mdash; and expensive:</p>
+
+      <div class="bg-gray-50 rounded-lg p-6 my-6">
+        <div class="grid grid-cols-3 gap-4 text-center text-sm">
+          <div>
+            <p class="font-bold text-gray-900">ManWinWin</p>
+            <p class="text-2xl font-bold text-red-600">$599/yr</p>
+          </div>
+          <div>
+            <p class="font-bold text-gray-900">UpKeep</p>
+            <p class="text-2xl font-bold text-red-600">$540/yr</p>
+          </div>
+          <div>
+            <p class="font-bold text-gray-900">MaintainIt</p>
+            <p class="text-2xl font-bold text-green-600">$25 once</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-gray-700 mb-6">These tools are built for factories and facilities with hundreds of assets, maintenance teams, work orders, procurement workflows, and compliance reporting. If you're a restaurant owner with 15 kitchen appliances, you're paying for features you'll never touch and dealing with complexity you don't need.</p>
+
+      <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-4" id="what-you-need">What a small business actually needs</h2>
+
+      <p class="text-gray-700 mb-4">After talking to dozens of small business owners, the requirements are simple:</p>
+
+      <ol class="list-decimal list-inside text-gray-700 mb-6 space-y-2">
+        <li><strong>A list of equipment</strong> with basic details (name, category, serial number)</li>
+        <li><strong>Maintenance schedules</strong> per piece of equipment (what needs to be done and how often)</li>
+        <li><strong>Automatic reminders</strong> so you don't have to remember to check</li>
+        <li><strong>A log of what was done</strong> with dates and optional photos</li>
+        <li><strong>PDF export</strong> for warranty claims, insurance, and inspections</li>
+        <li><strong>Works on a phone</strong> because that's what you have when you're next to the equipment</li>
+        <li><strong>Works offline</strong> because your walk-in freezer doesn't have great WiFi</li>
+      </ol>
+
+      <p class="text-gray-700 mb-6">That's exactly what MaintainIt does. Nothing more, nothing less.</p>
+
+      <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-4" id="how-it-works">How MaintainIt works</h2>
+
+      <p class="text-gray-700 mb-4"><strong>Step 1: Add your equipment.</strong> Name it, pick a category (Kitchen, HVAC, Electrical, Vehicle, or Other), optionally add a serial number and photo. Takes 30 seconds per machine.</p>
+
+      <p class="text-gray-700 mb-4"><strong>Step 2: Set up maintenance tasks.</strong> For each piece of equipment, add the tasks that need to happen regularly. "Change fryer oil" every 7 days. "Replace HVAC filter" every 30 days. "Deep clean ice machine" every 90 days. The app calculates due dates automatically.</p>
+
+      <p class="text-gray-700 mb-4"><strong>Step 3: Get reminders, log work.</strong> Enable push notifications and the app reminds you before tasks are due. When you complete a task, tap it, optionally add notes and a photo, and it's logged. The due date resets automatically.</p>
+
+      <p class="text-gray-700 mb-6"><strong>Step 4: Export when needed.</strong> When your insurance company asks for a maintenance log or a warranty claim needs documentation, export a clean PDF with one tap.</p>
+
+      <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-4" id="offline-first">Why offline-first matters</h2>
+
+      <p class="text-gray-700 mb-4">MaintainIt is a Progressive Web App (PWA). It installs on your phone like a native app and works without internet. This matters because:</p>
+
+      <ul class="list-disc list-inside text-gray-700 mb-6 space-y-2">
+        <li>Walk-in freezers, basements, and garages often have poor signal</li>
+        <li>You don't want to depend on a server that might go down</li>
+        <li>Your data stays on your device &mdash; no cloud accounts, no privacy concerns</li>
+        <li>The app loads instantly, even on slow connections</li>
+      </ul>
+
+      <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-4" id="use-cases">Who uses MaintainIt</h2>
+
+      <p class="text-gray-700 mb-4"><strong>Restaurant owners:</strong> Track fryer oil changes, hood cleaning, refrigerator maintenance, dishwasher descaling, grease trap service.</p>
+
+      <p class="text-gray-700 mb-4"><strong>Gym managers:</strong> Track treadmill belt lubrication, weight machine inspections, HVAC filter replacement, steam room cleaning.</p>
+
+      <p class="text-gray-700 mb-4"><strong>Auto shops and garages:</strong> Track lift inspections, compressor maintenance, tool calibration, fluid changes.</p>
+
+      <p class="text-gray-700 mb-6"><strong>Small offices and facilities:</strong> Track HVAC servicing, fire extinguisher inspections, generator testing, elevator maintenance.</p>
+
+      <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-4" id="get-started">Get started in 2 minutes</h2>
+
+      <p class="text-gray-700 mb-6">MaintainIt costs $25. One time. No subscriptions, no per-user fees, no feature tiers. Buy it on Gumroad, open the app, add your equipment, and start tracking. You'll wonder why you didn't do this sooner.</p>
+
+      <div class="bg-blue-50 rounded-xl p-8 text-center my-10">
+        <p class="text-xl font-bold text-gray-900 mb-2">Ready to stop forgetting maintenance?</p>
+        <p class="text-gray-600 mb-6">$25, one time. Works offline. Takes 2 minutes to set up.</p>
+        <a href="https://gumroad.com/l/equipment-maintenance" class="inline-block bg-blue-600 text-white font-bold px-8 py-3 rounded-lg hover:bg-blue-700 transition">Buy on Gumroad &mdash; $25</a>
+      </div>
+
+    </div>
+  </article>
+
+  <!-- FAQ Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Simple Equipment Maintenance Tracker for Small Businesses",
+    "datePublished": "2026-03-01",
+    "dateModified": "2026-03-01",
+    "author": { "@type": "Organization", "name": "MaintainIt" },
+    "publisher": { "@type": "Organization", "name": "MaintainIt" },
+    "description": "Why spreadsheets and whiteboards fail for equipment maintenance, and how a $25 PWA tracker works better for restaurants, gyms, and garages."
+  }
+  </script>
+
+  <footer class="bg-gray-900 text-gray-400">
+    <div class="max-w-3xl mx-auto px-4 py-8 flex justify-between items-center">
+      <span class="text-sm">&copy; 2026 MaintainIt</span>
+      <div class="flex gap-4 text-sm">
+        <a href="/equipment-maintenance/blog/" class="hover:text-white">Blog</a>
+        <a href="https://gumroad.com/l/equipment-maintenance" class="text-blue-400 hover:text-white">Buy ($25)</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
