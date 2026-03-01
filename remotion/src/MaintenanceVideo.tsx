@@ -1,175 +1,386 @@
 import React from "react";
 import {
   AbsoluteFill,
-  Composition,
-  Sequence,
-  useCurrentFrame,
-  useVideoConfig,
   interpolate,
   spring,
-  Easing,
+  useCurrentFrame,
+  useVideoConfig,
+  Sequence,
 } from "remotion";
 
-// --- Color palette ---
-const COLORS = {
-  bg: "#0f1d2f",
-  blue: "#2563eb",
-  white: "#ffffff",
-  red: "#ef4444",
-  orange: "#f97316",
-  green: "#22c55e",
-  gray: "#94a3b8",
-  lightBg: "#f8fafc",
-};
+// ── Scene 1: Broken Equipment / Missed Maintenance Alert (0-8s, frames 0-239) ──
 
-// --- Scene 1: The Problem (0-7s) ---
-const ProblemScene: React.FC = () => {
+const Scene1: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const titleOpacity = interpolate(frame, [0, 15], [0, 1], { extrapolateRight: "clamp" });
-  const titleY = interpolate(frame, [0, 15], [30, 0], { extrapolateRight: "clamp" });
+  const warningOpacity = interpolate(frame, [0, 15], [0, 1], {
+    extrapolateRight: "clamp",
+  });
 
-  const items = [
-    { text: "Fryer oil not changed in 3 weeks", delay: 30 },
-    { text: "HVAC filter — last replaced ???", delay: 50 },
-    { text: "Failed health inspection", delay: 70 },
-  ];
+  const shakeX =
+    frame > 30
+      ? Math.sin(frame * 0.8) * interpolate(frame, [30, 90], [0, 8], { extrapolateRight: "clamp" })
+      : 0;
+
+  const alertScale = spring({ frame: frame - 40, fps, config: { damping: 8, stiffness: 80 } });
+
+  const pulseOpacity =
+    frame > 60 ? 0.3 + 0.7 * Math.abs(Math.sin(frame * 0.12)) : 0;
+
+  const crackProgress = interpolate(frame, [80, 140], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
+  const costSlide = spring({ frame: frame - 150, fps, config: { damping: 12 } });
 
   return (
-    <AbsoluteFill style={{ backgroundColor: COLORS.bg, padding: 60, justifyContent: "center" }}>
+    <AbsoluteFill style={{ backgroundColor: "#1a0a0a" }}>
+      {/* Pulsing red background overlay */}
+      <AbsoluteFill
+        style={{
+          backgroundColor: `rgba(200, 0, 0, ${pulseOpacity * 0.15})`,
+        }}
+      />
+
+      {/* Equipment silhouette (rectangle representing a fryer) */}
       <div
         style={{
-          fontSize: 52,
-          fontWeight: 800,
-          color: COLORS.white,
-          textAlign: "center",
-          opacity: titleOpacity,
-          transform: `translateY(${titleY}px)`,
-          marginBottom: 50,
+          position: "absolute",
+          top: 350,
+          left: 200,
+          width: 500,
+          height: 400,
+          backgroundColor: "#2a2a2a",
+          borderRadius: 20,
+          transform: `translateX(${shakeX}px)`,
+          opacity: warningOpacity,
+          border: "3px solid #444",
         }}
       >
-        Equipment breaks when you{"\n"}
-        <span style={{ color: COLORS.red }}>forget to maintain it.</span>
+        {/* Equipment label */}
+        <div
+          style={{
+            color: "#666",
+            fontSize: 28,
+            textAlign: "center",
+            marginTop: 30,
+            fontFamily: "monospace",
+          }}
+        >
+          COMMERCIAL FRYER
+        </div>
+        {/* Equipment body detail */}
+        <div
+          style={{
+            margin: "30px auto",
+            width: 400,
+            height: 200,
+            backgroundColor: "#222",
+            borderRadius: 10,
+            border: "2px solid #333",
+          }}
+        />
+        {/* Crack lines */}
+        <div
+          style={{
+            position: "absolute",
+            top: 120,
+            left: 150,
+            width: 200 * crackProgress,
+            height: 4,
+            backgroundColor: "#ff3333",
+            transform: "rotate(25deg)",
+            boxShadow: "0 0 10px rgba(255,0,0,0.8)",
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            top: 180,
+            left: 200,
+            width: 150 * crackProgress,
+            height: 3,
+            backgroundColor: "#ff3333",
+            transform: "rotate(-15deg)",
+            boxShadow: "0 0 10px rgba(255,0,0,0.8)",
+          }}
+        />
       </div>
 
-      <div style={{ display: "flex", flexDirection: "column", gap: 16, alignItems: "center" }}>
-        {items.map((item, i) => {
-          const opacity = interpolate(frame, [item.delay, item.delay + 12], [0, 1], {
-            extrapolateLeft: "clamp",
-            extrapolateRight: "clamp",
-          });
-          const x = interpolate(frame, [item.delay, item.delay + 12], [-40, 0], {
-            extrapolateLeft: "clamp",
-            extrapolateRight: "clamp",
-          });
+      {/* Warning triangle */}
+      <div
+        style={{
+          position: "absolute",
+          top: 800,
+          left: "50%",
+          transform: `translateX(-50%) scale(${alertScale})`,
+          width: 0,
+          height: 0,
+          borderLeft: "80px solid transparent",
+          borderRight: "80px solid transparent",
+          borderBottom: "140px solid #ff2222",
+          filter: "drop-shadow(0 0 30px rgba(255,0,0,0.6))",
+        }}
+      >
+        <div
+          style={{
+            position: "absolute",
+            top: 50,
+            left: -18,
+            fontSize: 64,
+            fontWeight: 900,
+            color: "#fff",
+            fontFamily: "Arial, sans-serif",
+          }}
+        >
+          !
+        </div>
+      </div>
 
-          return (
-            <div
-              key={i}
-              style={{
-                fontSize: 28,
-                color: COLORS.red,
-                opacity,
-                transform: `translateX(${x}px)`,
-                background: "rgba(239,68,68,0.1)",
-                padding: "12px 24px",
-                borderRadius: 12,
-                borderLeft: `4px solid ${COLORS.red}`,
-              }}
-            >
-              ⚠️ {item.text}
-            </div>
-          );
-        })}
+      {/* Alert text */}
+      <div
+        style={{
+          position: "absolute",
+          top: 1000,
+          width: "100%",
+          textAlign: "center",
+          opacity: alertScale,
+        }}
+      >
+        <div
+          style={{
+            fontSize: 52,
+            fontWeight: 900,
+            color: "#ff3333",
+            fontFamily: "Arial, sans-serif",
+            textShadow: "0 0 20px rgba(255,0,0,0.5)",
+            letterSpacing: 2,
+          }}
+        >
+          MAINTENANCE OVERDUE
+        </div>
+        <div
+          style={{
+            fontSize: 30,
+            color: "#ff6666",
+            fontFamily: "Arial, sans-serif",
+            marginTop: 15,
+          }}
+        >
+          Equipment failure is expensive
+        </div>
+      </div>
+
+      {/* Cost counter */}
+      <div
+        style={{
+          position: "absolute",
+          top: 1200,
+          width: "100%",
+          textAlign: "center",
+          transform: `translateY(${(1 - costSlide) * 60}px)`,
+          opacity: costSlide,
+        }}
+      >
+        <div
+          style={{
+            fontSize: 72,
+            fontWeight: 900,
+            color: "#ff4444",
+            fontFamily: "monospace",
+          }}
+        >
+          $
+          {Math.floor(
+            interpolate(frame, [150, 230], [0, 4800], {
+              extrapolateLeft: "clamp",
+              extrapolateRight: "clamp",
+            })
+          ).toLocaleString()}
+        </div>
+        <div style={{ fontSize: 24, color: "#aa4444", fontFamily: "Arial, sans-serif" }}>
+          avg. emergency repair cost
+        </div>
       </div>
     </AbsoluteFill>
   );
 };
 
-// --- Scene 2: The Dashboard (7-17s) ---
-const DashboardScene: React.FC = () => {
+// ── Scene 2: App Dashboard with Equipment List (8-18s, frames 240-539) ──
+
+const equipmentItems = [
+  { name: "Walk-in Cooler", status: "green", lastService: "2 days ago", next: "28 days" },
+  { name: "Commercial Fryer #1", status: "orange", lastService: "45 days ago", next: "3 days" },
+  { name: "Dishwasher", status: "green", lastService: "10 days ago", next: "20 days" },
+  { name: "Ice Machine", status: "red", lastService: "92 days ago", next: "OVERDUE" },
+  { name: "Exhaust Hood", status: "green", lastService: "5 days ago", next: "55 days" },
+  { name: "Oven #2", status: "orange", lastService: "52 days ago", next: "8 days" },
+];
+
+const statusColors: Record<string, string> = {
+  green: "#22c55e",
+  orange: "#f59e0b",
+  red: "#ef4444",
+};
+
+const Scene2: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const scale = spring({ frame, fps, config: { damping: 12 } });
-  const cardOpacity = interpolate(frame, [20, 35], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-
-  const tasks = [
-    { name: "Change fryer oil", equipment: "Deep Fryer #1", status: "overdue", badge: "3d overdue", color: COLORS.red },
-    { name: "Replace HVAC filter", equipment: "Rooftop Unit", status: "due", badge: "Due tomorrow", color: COLORS.orange },
-    { name: "Clean ice machine", equipment: "Ice Maker", status: "ok", badge: "in 12d", color: COLORS.green },
-    { name: "Inspect walk-in freezer", equipment: "Walk-in Freezer", status: "ok", badge: "in 28d", color: COLORS.green },
-  ];
+  const headerSlide = spring({ frame, fps, config: { damping: 14 } });
 
   return (
-    <AbsoluteFill style={{ backgroundColor: COLORS.lightBg, padding: 40, justifyContent: "center" }}>
-      <div style={{ transform: `scale(${scale})`, textAlign: "center", marginBottom: 30 }}>
-        <div style={{ fontSize: 20, fontWeight: 700, color: COLORS.gray, textTransform: "uppercase", letterSpacing: 2 }}>
-          MaintainIt Dashboard
+    <AbsoluteFill style={{ backgroundColor: "#0f172a" }}>
+      {/* Status bar */}
+      <div
+        style={{
+          height: 50,
+          backgroundColor: "#1e293b",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <div style={{ color: "#94a3b8", fontSize: 18, fontFamily: "monospace" }}>9:41 AM</div>
+      </div>
+
+      {/* App header */}
+      <div
+        style={{
+          padding: "30px 40px",
+          transform: `translateY(${(1 - headerSlide) * -50}px)`,
+          opacity: headerSlide,
+        }}
+      >
+        <div style={{ fontSize: 20, color: "#64748b", fontFamily: "Arial, sans-serif" }}>
+          Dashboard
+        </div>
+        <div
+          style={{
+            fontSize: 42,
+            fontWeight: 800,
+            color: "#f8fafc",
+            fontFamily: "Arial, sans-serif",
+            marginTop: 5,
+          }}
+        >
+          My Equipment
+        </div>
+
+        {/* Summary badges */}
+        <div style={{ display: "flex", gap: 15, marginTop: 20 }}>
+          {[
+            { label: "Healthy", count: 3, color: "#22c55e" },
+            { label: "Due Soon", count: 2, color: "#f59e0b" },
+            { label: "Overdue", count: 1, color: "#ef4444" },
+          ].map((badge, i) => {
+            const badgeSpring = spring({ frame: frame - 10 - i * 5, fps, config: { damping: 12 } });
+            return (
+              <div
+                key={badge.label}
+                style={{
+                  backgroundColor: `${badge.color}22`,
+                  border: `2px solid ${badge.color}`,
+                  borderRadius: 12,
+                  padding: "8px 20px",
+                  transform: `scale(${badgeSpring})`,
+                }}
+              >
+                <span
+                  style={{
+                    color: badge.color,
+                    fontSize: 22,
+                    fontWeight: 700,
+                    fontFamily: "Arial, sans-serif",
+                  }}
+                >
+                  {badge.count}
+                </span>
+                <span
+                  style={{
+                    color: badge.color,
+                    fontSize: 16,
+                    marginLeft: 8,
+                    fontFamily: "Arial, sans-serif",
+                  }}
+                >
+                  {badge.label}
+                </span>
+              </div>
+            );
+          })}
         </div>
       </div>
 
-      {/* Stats row */}
-      <div style={{ display: "flex", gap: 16, justifyContent: "center", marginBottom: 30, opacity: cardOpacity }}>
-        {[
-          { n: "1", label: "Overdue", color: COLORS.red },
-          { n: "1", label: "Due Soon", color: COLORS.orange },
-          { n: "2", label: "Up to Date", color: COLORS.green },
-        ].map((s, i) => (
-          <div
-            key={i}
-            style={{
-              background: COLORS.white,
-              borderRadius: 16,
-              padding: "16px 32px",
-              textAlign: "center",
-              boxShadow: "0 2px 8px rgba(0,0,0,0.06)",
-            }}
-          >
-            <div style={{ fontSize: 36, fontWeight: 800, color: s.color }}>{s.n}</div>
-            <div style={{ fontSize: 14, fontWeight: 600, color: COLORS.gray }}>{s.label}</div>
-          </div>
-        ))}
-      </div>
-
-      {/* Task list */}
-      <div style={{ display: "flex", flexDirection: "column", gap: 10, maxWidth: 600, margin: "0 auto" }}>
-        {tasks.map((task, i) => {
-          const delay = 40 + i * 10;
-          const opacity = interpolate(frame, [delay, delay + 10], [0, 1], {
-            extrapolateLeft: "clamp",
-            extrapolateRight: "clamp",
+      {/* Equipment cards */}
+      <div style={{ padding: "10px 40px" }}>
+        {equipmentItems.map((item, i) => {
+          const cardSpring = spring({
+            frame: frame - 20 - i * 8,
+            fps,
+            config: { damping: 12, stiffness: 100 },
           });
+          const slideX = interpolate(cardSpring, [0, 1], [400, 0]);
 
           return (
             <div
-              key={i}
+              key={item.name}
               style={{
+                backgroundColor: "#1e293b",
+                borderRadius: 16,
+                padding: "22px 28px",
+                marginBottom: 14,
+                transform: `translateX(${slideX}px)`,
+                opacity: cardSpring,
                 display: "flex",
                 alignItems: "center",
-                background: COLORS.white,
-                borderRadius: 12,
-                padding: "14px 20px",
-                boxShadow: "0 1px 4px rgba(0,0,0,0.05)",
-                opacity,
+                borderLeft: `5px solid ${statusColors[item.status]}`,
               }}
             >
+              {/* Status dot */}
+              <div
+                style={{
+                  width: 18,
+                  height: 18,
+                  borderRadius: "50%",
+                  backgroundColor: statusColors[item.status],
+                  marginRight: 20,
+                  boxShadow: `0 0 12px ${statusColors[item.status]}88`,
+                }}
+              />
               <div style={{ flex: 1 }}>
-                <div style={{ fontSize: 18, fontWeight: 600, color: "#1e293b" }}>{task.name}</div>
-                <div style={{ fontSize: 14, color: COLORS.gray }}>{task.equipment}</div>
+                <div
+                  style={{
+                    fontSize: 26,
+                    fontWeight: 700,
+                    color: "#f1f5f9",
+                    fontFamily: "Arial, sans-serif",
+                  }}
+                >
+                  {item.name}
+                </div>
+                <div
+                  style={{
+                    fontSize: 18,
+                    color: "#64748b",
+                    fontFamily: "Arial, sans-serif",
+                    marginTop: 4,
+                  }}
+                >
+                  Serviced {item.lastService}
+                </div>
               </div>
               <div
                 style={{
-                  fontSize: 13,
+                  fontSize: 18,
+                  color: statusColors[item.status],
                   fontWeight: 600,
-                  color: task.color,
-                  background: `${task.color}15`,
-                  padding: "4px 12px",
-                  borderRadius: 999,
+                  fontFamily: "Arial, sans-serif",
                 }}
               >
-                {task.badge}
+                {item.next === "OVERDUE" ? "OVERDUE" : `Next: ${item.next}`}
               </div>
             </div>
           );
@@ -179,112 +390,432 @@ const DashboardScene: React.FC = () => {
   );
 };
 
-// --- Scene 3: Notification (17-22s) ---
-const NotificationScene: React.FC = () => {
+// ── Scene 3: Push Notification on Phone Mockup (18-27s, frames 540-809) ──
+
+const Scene3: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const slideIn = spring({ frame, fps, config: { damping: 10 } });
-  const bellShake = Math.sin(frame * 0.5) * 5;
+  const phoneScale = spring({ frame, fps, config: { damping: 14, stiffness: 60 } });
+  const notifSlide = spring({ frame: frame - 40, fps, config: { damping: 10, stiffness: 80 } });
+  const bellShake =
+    frame > 50 && frame < 100 ? Math.sin(frame * 1.2) * 15 : 0;
+  const glowPulse =
+    frame > 50 ? 0.4 + 0.6 * Math.abs(Math.sin((frame - 50) * 0.08)) : 0;
+
+  const secondNotif = spring({ frame: frame - 120, fps, config: { damping: 12 } });
+  const checkmark = spring({ frame: frame - 180, fps, config: { damping: 10 } });
 
   return (
-    <AbsoluteFill style={{ backgroundColor: COLORS.bg, justifyContent: "center", alignItems: "center" }}>
-      <div style={{ transform: `translateY(${interpolate(slideIn, [0, 1], [-100, 0])}px)`, textAlign: "center" }}>
-        <div style={{ fontSize: 80, transform: `rotate(${bellShake}deg)`, marginBottom: 20 }}>🔔</div>
+    <AbsoluteFill style={{ backgroundColor: "#0c0c1a" }}>
+      {/* Background glow */}
+      <div
+        style={{
+          position: "absolute",
+          top: 300,
+          left: 150,
+          width: 600,
+          height: 600,
+          borderRadius: "50%",
+          background: `radial-gradient(circle, rgba(59,130,246,${glowPulse * 0.15}) 0%, transparent 70%)`,
+        }}
+      />
+
+      {/* Phone frame */}
+      <div
+        style={{
+          position: "absolute",
+          top: 200,
+          left: 150,
+          width: 600,
+          height: 1100,
+          backgroundColor: "#1a1a2e",
+          borderRadius: 50,
+          border: "4px solid #333",
+          transform: `scale(${phoneScale})`,
+          overflow: "hidden",
+          boxShadow: "0 20px 60px rgba(0,0,0,0.5)",
+        }}
+      >
+        {/* Phone notch */}
         <div
           style={{
-            background: COLORS.white,
-            borderRadius: 20,
-            padding: "24px 40px",
-            boxShadow: "0 20px 60px rgba(0,0,0,0.3)",
-            maxWidth: 500,
+            width: 200,
+            height: 35,
+            backgroundColor: "#0c0c1a",
+            borderRadius: "0 0 20px 20px",
+            margin: "0 auto",
+          }}
+        />
+
+        {/* Time display */}
+        <div
+          style={{
+            textAlign: "center",
+            marginTop: 80,
+            fontSize: 80,
+            fontWeight: 200,
+            color: "#e2e8f0",
+            fontFamily: "Arial, sans-serif",
+            letterSpacing: 4,
           }}
         >
-          <div style={{ fontSize: 14, fontWeight: 600, color: COLORS.gray, marginBottom: 6 }}>MaintainIt</div>
-          <div style={{ fontSize: 22, fontWeight: 700, color: "#1e293b", marginBottom: 8 }}>
-            🔔 Maintenance Due Tomorrow
+          9:41
+        </div>
+        <div
+          style={{
+            textAlign: "center",
+            fontSize: 24,
+            color: "#64748b",
+            fontFamily: "Arial, sans-serif",
+            marginTop: 8,
+          }}
+        >
+          Tuesday, March 3
+        </div>
+
+        {/* Notification card 1 */}
+        <div
+          style={{
+            margin: "80px 30px 0",
+            backgroundColor: "rgba(30,41,59,0.95)",
+            borderRadius: 20,
+            padding: "20px 24px",
+            transform: `translateY(${(1 - notifSlide) * -200}px)`,
+            opacity: notifSlide,
+            backdropFilter: "blur(10px)",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+            {/* App icon */}
+            <div
+              style={{
+                width: 44,
+                height: 44,
+                borderRadius: 10,
+                backgroundColor: "#3b82f6",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <div
+                style={{
+                  fontSize: 22,
+                  color: "#fff",
+                  fontWeight: 900,
+                  fontFamily: "Arial, sans-serif",
+                  transform: `rotate(${bellShake}deg)`,
+                }}
+              >
+                EM
+              </div>
+            </div>
+            <div style={{ flex: 1 }}>
+              <div
+                style={{
+                  fontSize: 18,
+                  fontWeight: 700,
+                  color: "#e2e8f0",
+                  fontFamily: "Arial, sans-serif",
+                }}
+              >
+                Equipment Maintenance
+              </div>
+              <div style={{ fontSize: 14, color: "#64748b", fontFamily: "Arial, sans-serif" }}>
+                now
+              </div>
+            </div>
           </div>
-          <div style={{ fontSize: 16, color: "#64748b" }}>
-            "Replace HVAC filter" on Rooftop Unit is due tomorrow.
+          <div
+            style={{
+              fontSize: 22,
+              color: "#f59e0b",
+              fontWeight: 600,
+              marginTop: 12,
+              fontFamily: "Arial, sans-serif",
+            }}
+          >
+            Fryer maintenance due in 3 days
           </div>
+          <div style={{ fontSize: 18, color: "#94a3b8", marginTop: 6, fontFamily: "Arial, sans-serif" }}>
+            Schedule service now to avoid downtime
+          </div>
+        </div>
+
+        {/* Notification card 2 */}
+        <div
+          style={{
+            margin: "16px 30px 0",
+            backgroundColor: "rgba(30,41,59,0.95)",
+            borderRadius: 20,
+            padding: "20px 24px",
+            transform: `translateY(${(1 - secondNotif) * -200}px)`,
+            opacity: secondNotif,
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+            <div
+              style={{
+                width: 44,
+                height: 44,
+                borderRadius: 10,
+                backgroundColor: "#22c55e",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <div
+                style={{
+                  fontSize: 26,
+                  color: "#fff",
+                  fontWeight: 900,
+                  fontFamily: "Arial, sans-serif",
+                }}
+              >
+                EM
+              </div>
+            </div>
+            <div>
+              <div
+                style={{
+                  fontSize: 18,
+                  fontWeight: 700,
+                  color: "#e2e8f0",
+                  fontFamily: "Arial, sans-serif",
+                }}
+              >
+                Equipment Maintenance
+              </div>
+              <div style={{ fontSize: 14, color: "#64748b", fontFamily: "Arial, sans-serif" }}>
+                2m ago
+              </div>
+            </div>
+          </div>
+          <div
+            style={{
+              fontSize: 22,
+              color: "#22c55e",
+              fontWeight: 600,
+              marginTop: 12,
+              fontFamily: "Arial, sans-serif",
+            }}
+          >
+            Walk-in Cooler service complete
+          </div>
+        </div>
+
+        {/* Checkmark animation */}
+        <div
+          style={{
+            position: "absolute",
+            bottom: 150,
+            left: "50%",
+            transform: `translateX(-50%) scale(${checkmark})`,
+            width: 80,
+            height: 80,
+            borderRadius: "50%",
+            backgroundColor: "#22c55e",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            boxShadow: "0 0 30px rgba(34,197,94,0.4)",
+          }}
+        >
+          <div
+            style={{
+              fontSize: 44,
+              color: "#fff",
+              fontWeight: 900,
+              fontFamily: "Arial, sans-serif",
+              marginTop: -4,
+            }}
+          >
+            ✓
+          </div>
+        </div>
+      </div>
+
+      {/* Caption text */}
+      <div
+        style={{
+          position: "absolute",
+          bottom: 100,
+          width: "100%",
+          textAlign: "center",
+          opacity: notifSlide,
+        }}
+      >
+        <div
+          style={{
+            fontSize: 32,
+            color: "#94a3b8",
+            fontFamily: "Arial, sans-serif",
+            fontWeight: 600,
+          }}
+        >
+          Never get caught off guard
         </div>
       </div>
     </AbsoluteFill>
   );
 };
 
-// --- Scene 4: CTA (22-30s) ---
-const CTAScene: React.FC = () => {
+// ── Scene 4: Logo + CTA (27-30s, frames 810-899) ──
+
+const Scene4: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const scale = spring({ frame, fps, config: { damping: 12 } });
-  const priceOpacity = interpolate(frame, [30, 45], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const logoScale = spring({ frame, fps, config: { damping: 10, stiffness: 80 } });
+  const textOpacity = interpolate(frame, [15, 35], [0, 1], { extrapolateRight: "clamp" });
+  const priceSpring = spring({ frame: frame - 30, fps, config: { damping: 8 } });
+  const ctaPulse = frame > 50 ? 0.95 + 0.05 * Math.sin(frame * 0.15) : 1;
 
   return (
     <AbsoluteFill
       style={{
-        background: `linear-gradient(135deg, ${COLORS.bg} 0%, #1e3a5f 50%, ${COLORS.blue} 100%)`,
-        justifyContent: "center",
+        backgroundColor: "#0f172a",
+        display: "flex",
+        flexDirection: "column",
         alignItems: "center",
+        justifyContent: "center",
       }}
     >
-      <div style={{ textAlign: "center", transform: `scale(${scale})` }}>
-        <div style={{ fontSize: 56, fontWeight: 800, color: COLORS.white, marginBottom: 16, lineHeight: 1.2 }}>
-          Never miss a<br />maintenance again.
+      {/* Background gradient accent */}
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          background:
+            "radial-gradient(ellipse at 50% 30%, rgba(59,130,246,0.12) 0%, transparent 60%)",
+        }}
+      />
+
+      {/* Logo mark */}
+      <div
+        style={{
+          width: 160,
+          height: 160,
+          borderRadius: 36,
+          backgroundColor: "#3b82f6",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          transform: `scale(${logoScale})`,
+          boxShadow: "0 10px 40px rgba(59,130,246,0.3)",
+        }}
+      >
+        <div
+          style={{
+            fontSize: 72,
+            fontWeight: 900,
+            color: "#ffffff",
+            fontFamily: "Arial, sans-serif",
+            letterSpacing: -2,
+          }}
+        >
+          EM
         </div>
-        <div style={{ opacity: priceOpacity }}>
-          <div style={{ fontSize: 72, fontWeight: 900, color: COLORS.white, marginBottom: 8 }}>$25</div>
-          <div style={{ fontSize: 24, color: "#93c5fd", marginBottom: 30 }}>One time. Forever.</div>
-          <div
-            style={{
-              display: "inline-block",
-              background: COLORS.white,
-              color: COLORS.blue,
-              fontSize: 22,
-              fontWeight: 700,
-              padding: "14px 40px",
-              borderRadius: 12,
-            }}
-          >
-            Buy on Gumroad
-          </div>
+      </div>
+
+      {/* App name */}
+      <div
+        style={{
+          marginTop: 40,
+          fontSize: 48,
+          fontWeight: 800,
+          color: "#f8fafc",
+          fontFamily: "Arial, sans-serif",
+          textAlign: "center",
+          opacity: textOpacity,
+          lineHeight: 1.2,
+          padding: "0 60px",
+        }}
+      >
+        Equipment Maintenance Tracker
+      </div>
+
+      {/* Tagline */}
+      <div
+        style={{
+          marginTop: 20,
+          fontSize: 28,
+          color: "#94a3b8",
+          fontFamily: "Arial, sans-serif",
+          textAlign: "center",
+          opacity: textOpacity,
+        }}
+      >
+        Track. Maintain. Save money.
+      </div>
+
+      {/* Price badge */}
+      <div
+        style={{
+          marginTop: 60,
+          backgroundColor: "#22c55e",
+          borderRadius: 20,
+          padding: "18px 50px",
+          transform: `scale(${priceSpring * ctaPulse})`,
+          boxShadow: "0 8px 30px rgba(34,197,94,0.3)",
+        }}
+      >
+        <div
+          style={{
+            fontSize: 44,
+            fontWeight: 900,
+            color: "#fff",
+            fontFamily: "Arial, sans-serif",
+          }}
+        >
+          $25 one-time
         </div>
+      </div>
+
+      {/* Subtitle */}
+      <div
+        style={{
+          marginTop: 20,
+          fontSize: 26,
+          color: "#64748b",
+          fontFamily: "Arial, sans-serif",
+          opacity: priceSpring,
+        }}
+      >
+        Never miss maintenance again
       </div>
     </AbsoluteFill>
   );
 };
 
-// --- Root composition ---
+// ── Main Composition ──
+
 export const MaintenanceVideo: React.FC = () => {
   return (
-    <>
-      <Composition
-        id="MaintenanceVideo"
-        component={MainComp}
-        durationInFrames={900}
-        fps={30}
-        width={1080}
-        height={1080}
-      />
-    </>
-  );
-};
-
-const MainComp: React.FC = () => {
-  return (
     <AbsoluteFill>
-      <Sequence from={0} durationInFrames={210}>
-        <ProblemScene />
+      {/* Scene 1: 0-8s (frames 0-239) */}
+      <Sequence from={0} durationInFrames={240}>
+        <Scene1 />
       </Sequence>
-      <Sequence from={210} durationInFrames={300}>
-        <DashboardScene />
+
+      {/* Scene 2: 8-18s (frames 240-539) */}
+      <Sequence from={240} durationInFrames={300}>
+        <Scene2 />
       </Sequence>
-      <Sequence from={510} durationInFrames={150}>
-        <NotificationScene />
+
+      {/* Scene 3: 18-27s (frames 540-809) */}
+      <Sequence from={540} durationInFrames={270}>
+        <Scene3 />
       </Sequence>
-      <Sequence from={660} durationInFrames={240}>
-        <CTAScene />
+
+      {/* Scene 4: 27-30s (frames 810-899) */}
+      <Sequence from={810} durationInFrames={90}>
+        <Scene4 />
       </Sequence>
     </AbsoluteFill>
   );

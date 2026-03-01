@@ -1,4 +1,4 @@
 import { registerRoot } from "remotion";
-import { MaintenanceVideo } from "./MaintenanceVideo";
+import { RemotionRoot } from "./Root";
 
-registerRoot(MaintenanceVideo);
+registerRoot(RemotionRoot);
